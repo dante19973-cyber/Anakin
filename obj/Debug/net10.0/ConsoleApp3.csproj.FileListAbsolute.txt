@@ -12,3 +12,11 @@ C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\refint\ConsoleApp3.dll
 C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.pdb
 C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.genruntimeconfig.cache
 C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\ref\ConsoleApp3.dll
+C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.sourcelink.json
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\Assets\Images\anakin1.png
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\Assets\Images\anakin2.png
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\Assets\Images\unglin1.png
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\Assets\Images\unglin2.png
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\Assets\Images\unglin3.png
+C:\Users\ALEX\RiderProjects\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.xml
+C:\Users\ALEX\RiderProjects\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.xml

@@ -1,67 +1,118 @@
-﻿using System.Text;
+using System.Text;
 
 namespace ConsoleApp3;
 
+/// <summary>
+/// Точка входу. Тут "збирається" програма: створюються конкретні класи й передаються в Game
+/// як інтерфейси (композиційний корінь).
+/// </summary>
 public static class Program
 {
-    private static readonly string[] Layout =
-    {
-        "#####################",
-        "#U        #        U#",
-        "# ### ### # ### ### #",
-        "#                   #",
-        "# ### # ##### # ### #",
-        "#     #       #     #",
-        "##### # ##### # #####",
-        "#         A         #",
-        "##### # ##### # #####",
-        "#     #       #     #",
-        "# ### # ##### # ### #",
-        "#                   #",
-        "# ### ### # ### ### #",
-        "#U        #        U#",
-        "#####################"
-    };
-
-    private const int TickDelayMs = 150;
-
+    /// <summary>
+    /// Запускає гру: збирає об'єкти й передає керування в <see cref="Game"/>. Усі помилки перехоплює, щоб програма не завершувалась зі стеком викликів.
+    /// </summary>
+    /// <returns>0 при нормальному завершенні та -1 при помилці.</returns>
     public static int Main()
     {
         int exitCode = 0;
-
         try
         {
-            PrepareConsole();
-
+            PrepCons();
             if (Console.IsInputRedirected)
             {
                 return 1;
             }
 
-            RunGame();
+            Game game = new Game(
+                CreateRenderer(),
+                new InputRead(),
+                new BuiltLevelProv(),
+                () => new FleeMove(),
+                new ScoreBoard(new JsonScoreRepository(AppPaths.ScoresFile)));
+            game.Run();
+        }
+        catch (InvalidDataException ex)
+        {
+            Console.ResetColor();
+            Console.WriteLine();
+            Console.WriteLine($"Level error:{ex.Message}");
+            exitCode = -1;
         }
         catch (Exception ex)
         {
             Console.ResetColor();
-            try
-            {
-                Console.CursorVisible = true;
-            }
-            catch
-            {
-            }
-
+            RestoreCursor();
             Console.WriteLine();
             Console.WriteLine("Unexpected error:");
             Console.WriteLine(ex);
-            exitCode = 1;
+            exitCode = -1;
         }
 
-        WaitForKey();
+        WeitForKey();
         return exitCode;
     }
 
-    private static void WaitForKey()
+    /// <summary>
+    /// Збирає малювальник екрана. Спрайти робляться з PNG-малюнків просто під час запуску
+    /// (при першому запуску це займає кілька секунд, далі спрайти беруться з кешу).
+    /// Якщо щось не вийшло (немає папки з малюнками, пошкоджений файл, консоль без кольорів),
+    /// гра не падає, а малює символами.
+    /// </summary>
+    private static ConsoleRender CreateRenderer()
+    {
+        // Список від найчіткішого малювальника до найпростішого. Символи завжди в кінці як запасний варіант.
+        List<ICellPainter> painters = new List<ICellPainter>();
+        string? notice = null;
+
+        if (GConfig.UseSprites)
+        {
+            if (!VirtualTerminal.TryEnable())
+            {
+                notice = "Sprites are off: this console does not support colors.";
+            }
+            else
+            {
+                try
+                {
+                    // Делегат-лямбда: репозиторій повідомляє про хід перетворення, а куди це виводити, вирішуємо тут.
+                    Action<string> progress = message => Console.WriteLine(message);
+
+                    ISpriteRepository repository = new PngSpriteRepository(
+                        AppPaths.ImagesFolder,
+                        new JsonSpriteCache(AppPaths.SpriteCacheFolder),
+                        GConfig.SpriteTiers,
+                        GConfig.SpritePixelAspect,
+                        progress);
+
+                    IReadOnlyList<Sprite> sprites = repository.LoadAll();
+
+                    // LINQ: для кожного рівня якості беремо спрайти саме цього розміру й будуємо малювальник.
+                    painters.AddRange(GConfig.SpriteTiers.Select(tier =>
+                        new SpritePainter(new SpriteLibrary(
+                            sprites.Where(sprite => sprite.Width == tier.Width && sprite.Height == tier.Height)))));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+                {
+                    painters.Clear();
+                    notice = $"Sprites are off: {ex.Message}";
+                }
+            }
+        }
+
+        painters.Add(new SymbolPainter());
+
+        ConsoleRender renderer = new ConsoleRender(painters);
+
+        if (notice is not null)
+        {
+            renderer.ShowMessage(notice);
+        }
+
+        return renderer;
+    }
+
+    /// <summary>Чекає натискання клавіші, щоб вікно не закрилось одразу після завершення.</summary>
+    private static void WeitForKey()
     {
         if (Console.IsInputRedirected)
         {
@@ -71,146 +122,35 @@ public static class Program
         try
         {
             Console.WriteLine();
-            Console.WriteLine("Press any key to close the window...");
-
+            Console.WriteLine("Press any key to close the window");
             while (Console.KeyAvailable)
             {
                 Console.ReadKey(true);
             }
-
             Console.ReadKey(true);
         }
         catch (InvalidOperationException)
         {
         }
     }
-    private static void RunGame()
+
+    /// <summary>Повертає видимість курсора; помилку консолі ігноруємо.</summary>
+    private static void RestoreCursor()
     {
-        Session session = CreateSession();
-
-        Console.CursorVisible = false;
-        Console.Clear();
-
         try
         {
-            Render(session);
-
-            while (session.State == GState.Start)
-            {
-                Direct direction = ReadDirection(out bool quit);
-
-                if (quit)
-                {
-                    session.Quit();
-                    break;
-                }
-
-                session.Move(direction);
-                Render(session);
-                Thread.Sleep(TickDelayMs);
-            }
-        }
-        finally
-        {
             Console.CursorVisible = true;
-            Console.ResetColor();
         }
-
-        Console.SetCursorPosition(0, session.Map.Height + 4);
-        string result = session.State switch
+        catch (IOException)
         {
-            GState.Won => "You win! All unlinks are killed.",
-            GState.Lost => "Time is up. You lose.",
-            _ => "Game exited."
-        };
-        Console.WriteLine(result);
-        Console.WriteLine($"Score: {session.Anakin.Score}, killed: {session.Anakin.UnlinksKilled}, steps: {session.Anakin.StepsMade}");
+        }
+        catch (PlatformNotSupportedException)
+        {
+        }
     }
 
-    private static Direct ReadDirection(out bool quit)
-    {
-        quit = false;
-        Direct result = Direct.None;
-
-        while (Console.KeyAvailable)
-        {
-            ConsoleKey key = Console.ReadKey(true).Key;
-
-            switch (key)
-            {
-                case ConsoleKey.UpArrow:
-                case ConsoleKey.W:
-                    result = Direct.Up;
-                    break;
-                case ConsoleKey.DownArrow:
-                case ConsoleKey.S:
-                    result = Direct.Down;
-                    break;
-                case ConsoleKey.LeftArrow:
-                case ConsoleKey.A:
-                    result = Direct.Left;
-                    break;
-                case ConsoleKey.RightArrow:
-                case ConsoleKey.D:
-                    result = Direct.Right;
-                    break;
-                case ConsoleKey.Escape:
-                    quit = true;
-                    break;
-            }
-        }
-
-        return result;
-    }
-
-    private static void Render(Session session)
-    {
-        int width = session.Map.Width;
-        int lineWidth = Math.Max(width, 50);
-
-        Console.SetCursorPosition(0, 0);
-        Console.ResetColor();
-        Console.WriteLine(GConfig.WindowTitle.PadRight(lineWidth));
-        Console.WriteLine($"Score: {session.Anakin.Score,-5} Unlinks: {session.GetActUnlink()}/{session.Unlinks.Count}  Move: {session.MoveCnt}/{session.MoveLimit}".PadRight(lineWidth));
-
-        for (int row = 0; row < session.Map.Height; row++)
-        {
-            for (int column = 0; column < width; column++)
-            {
-                (char symbol, ConsoleColor color) = GetCellView(session, new Pos(row, column));
-                Console.ForegroundColor = color;
-                Console.Write(symbol);
-            }
-
-            Console.ResetColor();
-            Console.WriteLine();
-        }
-
-        Console.ResetColor();
-        Console.WriteLine("Arrows or WASD - move, Esc - quit".PadRight(lineWidth));
-    }
-
-    private static (char Symbol, ConsoleColor Color) GetCellView(Session session, Pos position)
-    {
-        if (session.Anakin.Position == position)
-        {
-            return (session.Anakin.Symbol, session.Anakin.Color);
-        }
-
-        foreach (Unlink unlink in session.Unlinks)
-        {
-            if (unlink.IsActive && unlink.Position == position)
-            {
-                return (unlink.Symbol, unlink.Color);
-            }
-        }
-
-        return session.Map.GetCell(position) == CellType.Wall
-            ? ('█', ConsoleColor.DarkBlue)
-            : (' ', ConsoleColor.Gray);
-    }
-
-    private static void PrepareConsole()
+    /// <summary>Встановлює назву вікна та кодування UTF-8 (для кирилиці й символів гри).</summary>
+    private static void PrepCons()
     {
         try
         {
@@ -223,25 +163,5 @@ public static class Program
         catch (PlatformNotSupportedException)
         {
         }
-    }
-
-    private static Session CreateSession()
-    {
-        GMap map = new GMap("Test maze", Layout);
-        Anakin anakin = new Anakin(map.PlayerSpawn, "Player");
-        List<Unlink> unlinks = new List<Unlink>();
-
-        for (int index = 0; index < map.UnlinkSpawns.Count; index++)
-        {
-            unlinks.Add(new Unlink(
-                GConfig.UnlinkNames[index % GConfig.UnlinkNames.Length],
-                map.UnlinkSpawns[index],
-                GConfig.UnlinkColors[index % GConfig.UnlinkColors.Length],
-                new FleeMove(),
-                GConfig.UnlinkMoveIntervalTicks,
-                GConfig.UnlinkCatchPoints));
-        }
-
-        return new Session(map, anakin, unlinks, GConfig.MaxTicks);
     }
 }
