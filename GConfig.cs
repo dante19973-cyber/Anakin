@@ -1,11 +1,15 @@
-﻿namespace ConsoleApp3;
+namespace ConsoleApp3;
 
 public static class GConfig
 {
    
-    public const string WindowTitle = "ORDER 666";
+    public const string WindowTitle = "ORDER 66";
     
     public const int MaxTicks = 500;
+    
+    public const int TickDelayMs = 150;
+    
+    public const int MaxQueuedMoves = 2;
 
     public const int UnlinkMoveIntervalTicks = 2;
 
