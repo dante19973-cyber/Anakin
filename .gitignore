@@ -1,0 +1,7 @@
+﻿@"
+bin/
+obj/
+.idea/
+html/
+latex/
+"@ | Out-File -FilePath .gitignore -Encoding utf8

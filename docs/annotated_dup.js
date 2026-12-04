@@ -1,0 +1,38 @@
+var annotated_dup =
+[
+    [ "ConsoleApp3", "namespace_console_app3.html", [
+      [ "Anakin", "class_console_app3_1_1_anakin.html", "class_console_app3_1_1_anakin" ],
+      [ "BuiltLevelProv", "class_console_app3_1_1_built_level_prov.html", "class_console_app3_1_1_built_level_prov" ],
+      [ "ConsoleRender", "class_console_app3_1_1_console_render.html", "class_console_app3_1_1_console_render" ],
+      [ "Entity", "class_console_app3_1_1_entity.html", "class_console_app3_1_1_entity" ],
+      [ "FleeMove", "class_console_app3_1_1_flee_move.html", "class_console_app3_1_1_flee_move" ],
+      [ "Game", "class_console_app3_1_1_game.html", "class_console_app3_1_1_game" ],
+      [ "GMap", "class_console_app3_1_1_g_map.html", "class_console_app3_1_1_g_map" ],
+      [ "Grid&lt; T &gt;", "class_console_app3_1_1_grid-1-g.html", "class_console_app3_1_1_grid-1-g" ],
+      [ "ICellPainter", "interface_console_app3_1_1_i_cell_painter.html", "interface_console_app3_1_1_i_cell_painter" ],
+      [ "IInputReader", "interface_console_app3_1_1_i_input_reader.html", "interface_console_app3_1_1_i_input_reader" ],
+      [ "ILevelProv", "interface_console_app3_1_1_i_level_prov.html", "interface_console_app3_1_1_i_level_prov" ],
+      [ "IMoveStrategy", "interface_console_app3_1_1_i_move_strategy.html", "interface_console_app3_1_1_i_move_strategy" ],
+      [ "InputRead", "class_console_app3_1_1_input_read.html", "class_console_app3_1_1_input_read" ],
+      [ "IRender", "interface_console_app3_1_1_i_render.html", "interface_console_app3_1_1_i_render" ],
+      [ "IScoreRepository", "interface_console_app3_1_1_i_score_repository.html", "interface_console_app3_1_1_i_score_repository" ],
+      [ "ISpriteCache", "interface_console_app3_1_1_i_sprite_cache.html", "interface_console_app3_1_1_i_sprite_cache" ],
+      [ "ISpriteRepository", "interface_console_app3_1_1_i_sprite_repository.html", "interface_console_app3_1_1_i_sprite_repository" ],
+      [ "JsonScoreRepository", "class_console_app3_1_1_json_score_repository.html", "class_console_app3_1_1_json_score_repository" ],
+      [ "JsonSpriteCache", "class_console_app3_1_1_json_sprite_cache.html", "class_console_app3_1_1_json_sprite_cache" ],
+      [ "JsonSpriteRepository", "class_console_app3_1_1_json_sprite_repository.html", "class_console_app3_1_1_json_sprite_repository" ],
+      [ "PngImage", "class_console_app3_1_1_png_image.html", "class_console_app3_1_1_png_image" ],
+      [ "PngSpriteRepository", "class_console_app3_1_1_png_sprite_repository.html", "class_console_app3_1_1_png_sprite_repository" ],
+      [ "Pos", "struct_console_app3_1_1_pos.html", "struct_console_app3_1_1_pos" ],
+      [ "Rgb", "struct_console_app3_1_1_rgb.html", "struct_console_app3_1_1_rgb" ],
+      [ "ScoreBoard", "class_console_app3_1_1_score_board.html", "class_console_app3_1_1_score_board" ],
+      [ "ScoreSummary", "struct_console_app3_1_1_score_summary.html", "struct_console_app3_1_1_score_summary" ],
+      [ "Session", "class_console_app3_1_1_session.html", "class_console_app3_1_1_session" ],
+      [ "Sprite", "class_console_app3_1_1_sprite.html", "class_console_app3_1_1_sprite" ],
+      [ "SpriteData", "class_console_app3_1_1_sprite_data.html", "class_console_app3_1_1_sprite_data" ],
+      [ "SpriteLibrary", "class_console_app3_1_1_sprite_library.html", "class_console_app3_1_1_sprite_library" ],
+      [ "SpritePainter", "class_console_app3_1_1_sprite_painter.html", "class_console_app3_1_1_sprite_painter" ],
+      [ "SymbolPainter", "class_console_app3_1_1_symbol_painter.html", "class_console_app3_1_1_symbol_painter" ],
+      [ "Unlink", "class_console_app3_1_1_unlink.html", "class_console_app3_1_1_unlink" ]
+    ] ]
+];

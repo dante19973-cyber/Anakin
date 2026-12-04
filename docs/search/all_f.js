@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['painters_0',['painters',['../class_console_app3_1_1_console_render.html#a70063a094b34b35237f06a3e3c20c869',1,'ConsoleApp3::ConsoleRender']]],
+  ['pendingmoves_1',['pendingMoves',['../class_console_app3_1_1_input_read.html#a30a3e7641ff51b4c252fa00cf5aaec42',1,'ConsoleApp3::InputRead']]],
+  ['pixelaspect_2',['pixelAspect',['../class_console_app3_1_1_png_sprite_repository.html#a5e133876e3cf377d7aea7c94a0eca40d',1,'ConsoleApp3::PngSpriteRepository']]],
+  ['pixels_3',['Pixels',['../class_console_app3_1_1_png_image.html#ae2ef7d1f3fb5e47f3367b47231733030',1,'ConsoleApp3::PngImage']]],
+  ['pixels_4',['pixels',['../class_console_app3_1_1_sprite.html#ad8f3af7c27b659b522e89dbc7a519a83',1,'ConsoleApp3::Sprite']]],
+  ['playername_5',['PlayerName',['../class_console_app3_1_1_anakin.html#aad091656663912f58437699c6ca1cf72',1,'ConsoleApp3::Anakin']]],
+  ['playerspawn_6',['PlayerSpawn',['../class_console_app3_1_1_g_map.html#a9515024a1d0390122aeac5b6b5b29fa6',1,'ConsoleApp3::GMap']]],
+  ['playerspawnchar_7',['PlayerSpawnChar',['../class_console_app3_1_1_g_map.html#a4763ca598fb30142b0ac8df4e9aef9ad',1,'ConsoleApp3::GMap']]],
+  ['pngdecoder_2ecs_8',['PngDecoder.cs',['../_png_decoder_8cs.html',1,'']]],
+  ['pngimage_9',['PngImage',['../class_console_app3_1_1_png_image.html',1,'ConsoleApp3.PngImage'],['../class_console_app3_1_1_png_image.html#adbe062d1d3ee012f355bc2fe8030236e',1,'ConsoleApp3.PngImage.PngImage()']]],
+  ['pngimage_2ecs_10',['PngImage.cs',['../_png_image_8cs.html',1,'']]],
+  ['pngspriterepository_11',['PngSpriteRepository',['../class_console_app3_1_1_png_sprite_repository.html',1,'ConsoleApp3.PngSpriteRepository'],['../class_console_app3_1_1_png_sprite_repository.html#a1951d7606284408060c5b75319688e9c',1,'ConsoleApp3.PngSpriteRepository.PngSpriteRepository()']]],
+  ['pngspriterepository_2ecs_12',['PngSpriteRepository.cs',['../_png_sprite_repository_8cs.html',1,'']]],
+  ['pointsvalue_13',['PointsValue',['../class_console_app3_1_1_unlink.html#a7b325ab019310d3c371c790b9b790694',1,'ConsoleApp3::Unlink']]],
+  ['pos_14',['Pos',['../struct_console_app3_1_1_pos.html',1,'ConsoleApp3.Pos'],['../struct_console_app3_1_1_pos.html#af42999d781583c5155aa0674a12b7347',1,'ConsoleApp3.Pos.Pos()']]],
+  ['pos_2ecs_15',['Pos.cs',['../_pos_8cs.html',1,'']]],
+  ['position_16',['Position',['../class_console_app3_1_1_entity.html#ad0b6037709eaf54832adf2ae9bcdcffa',1,'ConsoleApp3::Entity']]],
+  ['prepareframe_17',['PrepareFrame',['../class_console_app3_1_1_console_render.html#a13b70f8c14127e774244d44e3796674e',1,'ConsoleApp3::ConsoleRender']]],
+  ['previouslydrawn_18',['previouslyDrawn',['../class_console_app3_1_1_console_render.html#adb194f16b6b1d7fbe4e862e19d0413ba',1,'ConsoleApp3::ConsoleRender']]],
+  ['prevposition_19',['PrevPosition',['../class_console_app3_1_1_entity.html#ad04f1e288eb3cbc50e53d75d2af890d8',1,'ConsoleApp3::Entity']]],
+  ['program_2ecs_20',['Program.cs',['../_program_8cs.html',1,'']]],
+  ['progress_21',['progress',['../class_console_app3_1_1_png_sprite_repository.html#a3b80dec21727db9cb38a17fdc6acfd65',1,'ConsoleApp3::PngSpriteRepository']]],
+  ['put_22',['Put',['../interface_console_app3_1_1_i_sprite_cache.html#acc8820b3cbf08100b210f5e67c6f27f9',1,'ConsoleApp3.ISpriteCache.Put()'],['../class_console_app3_1_1_json_sprite_cache.html#a0bbad3985e71e84853c247e2ceb2508d',1,'ConsoleApp3.JsonSpriteCache.Put()']]]
+];
